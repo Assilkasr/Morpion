@@ -14,7 +14,7 @@ export default function Navbar() {
   return (
     <nav className="flex justify-between items-center p-4 bg-gray-100 dark:bg-gray-900">
       <div className="text-xl font-bold">
-        <Link href="/">Morpion Game</Link>
+        <Link href="/">Morpion X O</Link>
       </div>
       <div className="flex items-center gap-4">
         <DarkModeToggle />
@@ -30,10 +30,10 @@ export default function Navbar() {
         ) : (
           <>
             <Link href="/login" className="hover:underline">
-              Login
+              Connexion
             </Link>
             <Link href="/register" className="hover:underline">
-              Register
+              Registrer
             </Link>
           </>
         )}

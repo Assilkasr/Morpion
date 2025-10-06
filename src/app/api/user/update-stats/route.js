@@ -4,7 +4,7 @@ import { PrismaClient } from '../../../../generated/prisma';
 const prisma = new PrismaClient();
 
 export async function POST(request) {
-  const { userId, result } = await request.json(); // result: 'win', 'loss', 'draw'
+  const { userId, result } = await request.json();
 
   if (!userId || !result) {
     return NextResponse.json({ error: 'User ID and result required' }, { status: 400 });
@@ -15,12 +15,9 @@ export async function POST(request) {
     return NextResponse.json({ error: 'User not found' }, { status: 404 });
   }
 
-  const updateData = {
-    gamesPlayed: { increment: 1 },
-  };
-
+  let updateData = { gamesPlayed: user.gamesPlayed + 1 };
   if (result === 'win') {
-    updateData.wins = { increment: 1 };
+    updateData.wins = user.wins + 1;
   }
 
   const updatedUser = await prisma.user.update({

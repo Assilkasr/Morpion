@@ -50,11 +50,10 @@ export default function Game({ mode, opponent, onGameEnd }) {
 
   useEffect(() => {
     if (mode === 'bot' && currentPlayer === 'O' && !winner && !isDraw) {
-      // Simple bot: random empty cell
       const emptyCells = board.map((cell, index) => cell === null ? index : null).filter(index => index !== null);
       if (emptyCells.length > 0) {
         const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-        setTimeout(() => handleClick(randomIndex), 500); // Delay for bot move
+        setTimeout(() => handleClick(randomIndex), 500);
       }
     }
   }, [currentPlayer, board, winner, isDraw, mode]);
@@ -69,7 +68,7 @@ export default function Game({ mode, opponent, onGameEnd }) {
   return (
     <div className="text-center">
       <h2 className="text-2xl mb-4">
-        {mode === 'bot' ? `Playing vs ${opponent}` : `Playing vs ${opponent}`}
+        {mode === 'bot' ? `Jouer contre ${opponent}` : `Jouer contre ${opponent}`}
       </h2>
       <div className="grid grid-cols-3 gap-2 w-64 mx-auto mb-4">
         {board.map((cell, index) => (
@@ -83,10 +82,10 @@ export default function Game({ mode, opponent, onGameEnd }) {
           </button>
         ))}
       </div>
-      {winner && <p className="text-xl">Winner: {winner === 'X' ? 'You' : opponent}</p>}
-      {isDraw && <p className="text-xl">It&apos;s a draw!</p>}
-      {!winner && !isDraw && <p className="text-xl">Current player: {currentPlayer === 'X' ? 'You' : opponent}</p>}
-      <button className="btn btn-primary mt-4" onClick={resetGame}>New Game</button>
+      {winner && <p className="text-xl">Gagnant: {winner === 'X' ? 'Vous' : opponent}</p>}
+      {isDraw && <p className="text-xl">Égalité!</p>}
+      {!winner && !isDraw && <p className="text-xl">Joueur actuel: {currentPlayer === 'X' ? 'Vous' : opponent}</p>}
+      <button className="btn btn-primary mt-4" onClick={resetGame}>Nouvelle Partie</button>
     </div>
   );
 }

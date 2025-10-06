@@ -6,25 +6,9 @@ export default function DarkModeToggle() {
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    const savedMode = localStorage.getItem('darkMode');
-    if (savedMode !== null) {
-      const darkMode = savedMode === 'true';
-      setIsDark(darkMode);
-      if (darkMode) {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-    } else {
-      // Check system preference if no saved mode
-      if (
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-      ) {
-        setIsDark(true);
-        document.documentElement.classList.add("dark");
-      }
-    }
+    // Always default to light mode
+    setIsDark(false);
+    document.documentElement.classList.remove("dark");
   }, []);
 
   const toggleDarkMode = () => {
@@ -44,7 +28,7 @@ export default function DarkModeToggle() {
       className="btn btn-outline"
       aria-label="Toggle Dark Mode"
     >
-      {isDark ? "Light Mode" : "Dark Mode"}
+      {isDark ? "Mode Clair" : "Mode Sombre"}
     </button>
   );
 }

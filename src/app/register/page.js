@@ -27,47 +27,47 @@ export default function Register() {
   return (
     <div className="flex justify-center items-center min-h-screen">
       <form onSubmit={handleSubmit} className="card w-full max-w-md bg-base-100 shadow-xl p-6">
-        <h2 className="card-title justify-center mb-4">Register</h2>
+        <h2 className="card-title justify-center mb-4 text-pink-500">Registrer</h2>
         {error && <p className="text-red-500 mb-4">{error}</p>}
         <div className="form-control mb-4">
           <label className="label">
-            <span className="label-text">Name</span>
+            <span className="label-text text-pink-500">Nom</span>
           </label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="input input-bordered"
+            className="input input-bordered text-pink-500"
             required
           />
         </div>
         <div className="form-control mb-4">
           <label className="label">
-            <span className="label-text">Email</span>
+            <span className="label-text text-pink-500">Email</span>
           </label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="input input-bordered"
+            className="input input-bordered text-pink-500"
             required
           />
         </div>
         <div className="form-control mb-4">
           <label className="label">
-            <span className="label-text">Password</span>
+            <span className="label-text text-pink-500">Mot de passe</span>
           </label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="input input-bordered"
+            className="input input-bordered text-pink-500"
             required
           />
         </div>
         <div className="form-control mb-4">
           <label className="label">
-            <span className="label-text">Gender</span>
+            <span className="label-text text-pink-500">Genre</span>
           </label>
           <div className="flex space-x-4">
             <label className="flex items-center space-x-2">
@@ -77,9 +77,9 @@ export default function Register() {
                 value="male"
                 checked={gender === "male"}
                 onChange={() => setGender("male")}
-                className="radio"
+                className="radio text-pink-500"
               />
-              <span>Male</span>
+              <span>Homme</span>
             </label>
             <label className="flex items-center space-x-2">
               <input
@@ -88,14 +88,14 @@ export default function Register() {
                 value="female"
                 checked={gender === "female"}
                 onChange={() => setGender("female")}
-                className="radio"
+                className="radio text-pink-500"
               />
-              <span>Female</span>
+              <span>Femme</span>
             </label>
           </div>
         </div>
         <div className="card-actions justify-center">
-          <button type="submit" className="btn btn-primary">Register</button>
+          <button type="submit" className="btn btn-primary">Registrer</button>
         </div>
       </form>
     </div>

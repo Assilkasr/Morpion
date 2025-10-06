@@ -26,7 +26,7 @@ export default function UserProfile({ user }) {
   const checkFriend = async () => {
     setError("");
     if (!friendName.trim()) {
-      setError("Please enter a name");
+      setError("Veuillez entrer un nom");
       return;
     }
     try {
@@ -41,10 +41,10 @@ export default function UserProfile({ user }) {
         setShowGame(true);
       } else {
         setFriendExists(null);
-        setError("User not found");
+        setError("Utilisateur non trouvé");
       }
     } catch (err) {
-      setError("Error checking user");
+      setError("Erreur lors de la vérification de l'utilisateur");
     }
   };
 
@@ -87,7 +87,7 @@ export default function UserProfile({ user }) {
 
   return (
     <div className="text-center py-10">
-      <h1 className="text-4xl font-bold mb-4">Welcome back, {user.name}!</h1>
+      <h1 className="text-4xl font-bold mb-4 text-black">Bienvenue, {user.name}!</h1>
       <div className="card w-full max-w-md mx-auto bg-base-100 shadow-xl">
         <div className="card-body">
           <div className="avatar mx-auto mb-4">
@@ -95,20 +95,20 @@ export default function UserProfile({ user }) {
               <img src={user.avatar} alt="Avatar" />
             </div>
           </div>
-          <h2 className="card-title justify-center">{user.name}</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">{user.email}</p>
+          <h2 className="card-title justify-center text-black">{user.name}</h2>
+          <p className="text-sm text-black">{user.email}</p>
           <div className="stats stats-vertical lg:stats-horizontal shadow mt-4">
             <div className="stat">
-              <div className="stat-title">Games Played</div>
-              <div className="stat-value">{user.gamesPlayed || 0}</div>
+              <div className="stat-title text-black">Parties Jouées</div>
+              <div className="stat-value text-black">{user.gamesPlayed || 0}</div>
             </div>
             <div className="stat">
-              <div className="stat-title">Wins</div>
-              <div className="stat-value">{user.wins || 0}</div>
+              <div className="stat-title text-black">Victoires</div>
+              <div className="stat-value text-black">{user.wins || 0}</div>
             </div>
             <div className="stat">
-              <div className="stat-title">Win Rate</div>
-              <div className="stat-value">
+              <div className="stat-title text-black">Taux de Victoire</div>
+              <div className="stat-value text-black">
                 {user.gamesPlayed ? Math.round((user.wins / user.gamesPlayed) * 100) : 0}%
               </div>
             </div>
@@ -124,10 +124,10 @@ export default function UserProfile({ user }) {
                 placeholder="Enter friend's name"
                 value={friendName}
                 onChange={(e) => setFriendName(e.target.value)}
-                className="input input-bordered w-full max-w-xs"
+                className="input input-bordered w-full max-w-xs text-pink-500"
               />
               <button className="btn btn-primary mt-2" onClick={checkFriend}>
-                Start Game
+                Commencer ! 🔥
               </button>
               {error && <p className="text-red-500 mt-2">{error}</p>}
             </div>
