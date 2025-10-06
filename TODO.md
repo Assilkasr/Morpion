@@ -1,0 +1,5 @@
+- [x] Create Game.js component with Tic-Tac-Toe logic
+- [x] Create API /api/user/check to verify if user exists by name
+- [x] Create API /api/user/update-stats to update gamesPlayed and wins
+- [ ] Update UserProfile.js to handle button clicks and show game
+- [x] Test the game functionality
