@@ -22,4 +22,25 @@ model User {
   wins        Int      @default(0)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  gamesAsX    Game[]   @relation("GamePlayerX")
+  gamesAsO    Game[]   @relation("GamePlayerO")
+}
+model Game {
+  id        String   @id @default(uuid())
+  playerX   Int
+  playerO   Int?
+  board     String   @default("---------") // 9 chars for board cells, '-' empty
+  turn      Int      // user id of current turn
+  winner    Int?     // user id of winner or null
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status       String      @default("FINISHED")
+  difficulty   String      @default("Facile")
+
+  playerXUser User    @relation("GamePlayerX", fields: [playerX], references: [id])
+  playerOUser User?   @relation("GamePlayerO", fields: [playerO], references: [id])
+
+  @@index([playerX])
+  @@index([playerO])
 }

@@ -1,0 +1,12 @@
+- [x] Create src/lib/prisma.js with singleton PrismaClient
+- [ ] Update morpion_game/src/app/api/auth/login/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/auth/register/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/game/create/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/game/join/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/game/move/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/game/status/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/user/check/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/user/profile/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/user/update/route.js to import prisma from lib
+- [ ] Update morpion_game/src/app/api/user/update-stats/route.js to import prisma from lib
+- [ ] Run npx prisma migrate deploy to ensure database is migrated

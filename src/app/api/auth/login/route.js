@@ -8,7 +8,7 @@ export async function POST(request) {
   const { email, password } = await request.json();
 
   if (!email || !password) {
-    return NextResponse.json({ error: 'Email and password required' }, { status: 400 });
+    return NextResponse.json({ error: 'il faut Email et password' }, { status: 400 });
   }
 
   const user = await prisma.user.findUnique({ where: { email } });

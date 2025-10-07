@@ -17,8 +17,8 @@ export default function Home() {
         tic-tac-toe 🔥
       </p>
       <div className="flex justify-center gap-4">
-        <button className="btn btn-primary">Jouer</button>
-        <button className="btn btn-secondary">Jouer avec un ami</button>
+        <button className="btn btn-soft btn-primary">Jouer</button>
+        <button className="btn btn-soft btn-secondary">Jouer avec un ami</button>
       </div>
     </div>
   );

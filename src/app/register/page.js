@@ -25,79 +25,105 @@ export default function Register() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <form onSubmit={handleSubmit} className="card w-full max-w-md bg-base-100 shadow-xl p-6">
-        <h2 className="card-title justify-center mb-4 text-pink-500">Registrer</h2>
-        {error && <p className="text-red-500 mb-4">{error}</p>}
-        <div className="form-control mb-4">
-          <label className="label">
-            <span className="label-text text-pink-500">Nom</span>
+    <form
+    onSubmit={handleSubmit}
+    className="min-h-screen flex items-center justify-center ">
+    <div className="card w-full max-w-md bg-base-100 shadow-xl p-6 ">
+      <h2 className="card-title justify-center mb-6 text-pink-500 text-2xl">
+        Register
+      </h2>
+  
+      {error && (
+        <p className="text-error text-center mb-4 font-medium">{error}</p>
+      )}
+  
+      {/* Nom */}
+      <div className="form-control mb-4">
+        <label className="label">
+          <span className="label-text text-pink-500 font-medium">Nom</span>
+        </label>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="input input-bordered w-full text-base-content"
+          placeholder="Entrez votre nom"
+          required
+        />
+      </div>
+  
+      {/* Email */}
+      <div className="form-control mb-4">
+        <label className="label">
+          <span className="label-text text-pink-500 font-medium">Email</span>
+        </label>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="input input-bordered w-full text-base-content"
+          placeholder="exemple@email.com"
+          required
+        />
+      </div>
+  
+      {/* Mot de passe */}
+      <div className="form-control mb-4">
+        <label className="label">
+          <span className="label-text text-pink-500 font-medium">
+            Mot de passe
+          </span>
+        </label>
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="input input-bordered w-full text-base-content"
+          placeholder="********"
+          required
+        />
+      </div>
+  
+      {/* Genre */}
+      <div className="form-control mb-6">
+        <label className="label">
+          <span className="label-text text-pink-500 font-medium">Genre</span>
+        </label>
+        <div className="flex justify-center gap-8 mt-2">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="gender"
+              value="male"
+              checked={gender === "male"}
+              onChange={() => setGender("male")}
+              className="radio radio-secondary"
+            />
+            <span className="text-base-content">Homme</span>
           </label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="input input-bordered text-pink-500"
-            required
-          />
-        </div>
-        <div className="form-control mb-4">
-          <label className="label">
-            <span className="label-text text-pink-500">Email</span>
+  
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="radio"
+              name="gender"
+              value="female"
+              checked={gender === "female"}
+              onChange={() => setGender("female")}
+              className="radio radio-secondary"
+            />
+            <span className="text-base-content">Femme</span>
           </label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="input input-bordered text-pink-500"
-            required
-          />
         </div>
-        <div className="form-control mb-4">
-          <label className="label">
-            <span className="label-text text-pink-500">Mot de passe</span>
-          </label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="input input-bordered text-pink-500"
-            required
-          />
-        </div>
-        <div className="form-control mb-4">
-          <label className="label">
-            <span className="label-text text-pink-500">Genre</span>
-          </label>
-          <div className="flex space-x-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="radio"
-                name="gender"
-                value="male"
-                checked={gender === "male"}
-                onChange={() => setGender("male")}
-                className="radio text-pink-500"
-              />
-              <span>Homme</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="radio"
-                name="gender"
-                value="female"
-                checked={gender === "female"}
-                onChange={() => setGender("female")}
-                className="radio text-pink-500"
-              />
-              <span>Femme</span>
-            </label>
-          </div>
-        </div>
-        <div className="card-actions justify-center">
-          <button type="submit" className="btn btn-primary">Registrer</button>
-        </div>
-      </form>
+      </div>
+  
+      {/* Bouton */}
+      <div className="card-actions justify-center">
+        <button type="submit" className="btn btn-soft btn-primary w-full">
+          Register
+        </button>
+      </div>
     </div>
+  </form>
+  
   );
 }

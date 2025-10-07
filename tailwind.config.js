@@ -7,7 +7,9 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      daisyui: { themes: ["light", "dark", "cupcake"] }
+    },
   },
   plugins: [require('daisyui')],
 }

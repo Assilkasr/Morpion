@@ -7,16 +7,16 @@ export async function POST(request) {
   const { userId, result } = await request.json();
 
   if (!userId || !result) {
-    return NextResponse.json({ error: 'User ID and result required' }, { status: 400 });
+    return NextResponse.json({ error: 'il faut User ID et le resultat' }, { status: 400 });
   }
 
   const user = await prisma.user.findUnique({ where: { id: parseInt(userId) } });
   if (!user) {
-    return NextResponse.json({ error: 'User not found' }, { status: 404 });
+    return NextResponse.json({ error: 'Utilisateur non existant' }, { status: 404 });
   }
 
   let updateData = { gamesPlayed: user.gamesPlayed + 1 };
-  if (result === 'win') {
+  if (result === 'gain') {
     updateData.wins = user.wins + 1;
   }
 
